@@ -23,6 +23,9 @@
             <a href="#metrics">Metrics</a>
             <a href="#evidence">Evidence</a>
         </div>
+        <a href="https://www.linkedin.com/in/divyansh-tripathi-profile1912/" target="_blank" class="nav-linkedin" title="LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
     </nav>
 
     <!-- Hero -->
@@ -996,6 +999,43 @@
                     </blockquote>
                 </div>
             </div>
+
+            <div class="ai-transparency" data-animate>
+                <div class="ai-transparency-header" onclick="toggleAISection()">
+                    <h3>Full Transparency: How I Used AI to Build This</h3>
+                    <span class="ai-toggle-icon" id="aiToggleIcon">&#9654;</span>
+                </div>
+                <div class="ai-transparency-body" id="aiTransparencyBody">
+                    <p class="ai-transparency-tldr"><strong>I didn't outsource my thinking - I outsourced my manual work.</strong></p>
+
+                    <div class="ai-tool-block">
+                        <h4>Primary Research - 100% Human</h4>
+                        <p>No AI can replace actually using the product, watching a real student struggle with it, and collecting their unfiltered feedback. I explored Fermi.ai myself, then handed it to my brother Krishna (Class 12, JEE prep) and recorded his entire first session. Every observation in this analysis comes from that real experience.</p>
+                    </div>
+
+                    <div class="ai-tool-block">
+                        <h4>Google AI Studio - Video Analysis</h4>
+                        <p>I uploaded Krishna's 6-minute screen recording to Google AI Studio to generate timestamped analysis of key friction moments and extract screenshots at specific timestamps. This saved hours of manual screenshot-taking and timestamp logging - but I decided which moments mattered and what they meant.</p>
+                    </div>
+
+                    <div class="ai-tool-block">
+                        <h4>Claude Code (CLI Agent) - Execution Partner</h4>
+                        <p>I used Claude as my hands, not my brain. Here's exactly how:</p>
+                        <ul>
+                            <li>I fed Claude my raw research observations, Krishna's verbatim feedback, and my analysis direction - it structured and wrote the content</li>
+                            <li>I decided the 5 root causes, their prioritization, and the solution approach - Claude formatted them into the website</li>
+                            <li>I designed the solution (syllabus-scoped search, dual-agent architecture, answer zone, nudge system) - Claude coded the interactive prototype</li>
+                            <li>I iterated on every section, correcting Claude when it went wrong - for example, it initially treated tablet-only input as a problem to solve, but I knew that's a conscious product decision, not a bug. It also proposed collapsing the conversational onboarding into a single form, but I knew the serial chat format is intentional because the AI speaks each message aloud</li>
+                            <li>Claude built the HTML/CSS/JS website, the auto-playing prototype, and deployed to GitHub Pages</li>
+                        </ul>
+                    </div>
+
+                    <div class="ai-tool-block">
+                        <h4>What AI Cannot Do</h4>
+                        <p>Every root cause identification, every design decision, every trade-off judgment, and every "this feels wrong" correction came from my own product sense. The primary research - actually using the product and watching a real student use it - is irreplaceable human work. AI made me faster at execution, but the thinking is mine.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -1073,7 +1113,6 @@
                     <p class="footer-subtitle">PM Work Trial for Fermi.ai</p>
                 </div>
                 <div class="footer-links">
-                    <a href="https://www.linkedin.com/in/divyansh-tripathi-profile1912/" target="_blank">LinkedIn</a>
                     <a href="https://drive.google.com/file/d/1T6yJzW-kNTncZnGTyFpiXb9e1GuHJJ1g/view?usp=drive_link" target="_blank">Session Video</a>
                 </div>
             </div>

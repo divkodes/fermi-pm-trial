@@ -342,6 +342,14 @@ function seekVideo(seconds) {
     }
 }
 
+// ===== AI Transparency Accordion =====
+function toggleAISection() {
+    const body = document.getElementById('aiTransparencyBody');
+    const icon = document.getElementById('aiToggleIcon');
+    body.classList.toggle('open');
+    icon.classList.toggle('open');
+}
+
 // ===== Smooth nav highlight =====
 const sections = document.querySelectorAll('.section[id]');
 const navLinks = document.querySelectorAll('.nav-links a');
