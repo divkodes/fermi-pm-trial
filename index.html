@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fermi.ai: Fixing the Activation Gap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">fermi.ai analysis</div>
+        <div class="nav-links">
+            <a href="#problem">Problem</a>
+            <a href="#observations">Findings</a>
+            <a href="#root-causes">Root Causes</a>
+            <a href="#current-flow">Current Flow</a>
+            <a href="#solution">Solution</a>
+            <a href="#prototype">Prototype</a>
+            <a href="#tradeoffs">Trade-offs</a>
+            <a href="#metrics">Metrics</a>
+            <a href="#evidence">Evidence</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-tag">PM Work Trial</p>
+            <h1 class="hero-title">Fixing the<br><span class="gradient-text">Activation Gap</span></h1>
+            <p class="hero-subtitle">Why most students sign up for Fermi.ai but never complete their first practice session -and a redesigned onboarding to fix it.</p>
+            <div class="hero-meta">
+                <span class="meta-item">By <strong>Divyansh</strong></span>
+                <span class="meta-divider">&bull;</span>
+                <span class="meta-item">Primary Research -Real Students, Real Product</span>
+            </div>
+            <div class="scroll-indicator">
+                <div class="scroll-arrow"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: The Problem -->
+    <section class="section" id="problem">
+        <div class="container">
+            <div class="section-label">Part 1</div>
+            <h2 class="section-title">The Problem</h2>
+            <div class="problem-grid">
+                <div class="problem-card problem-main">
+                    <div class="stat-number">~2.5 min</div>
+                    <div class="stat-label">Current Time-to-Value</div>
+                    <p>From signup to first meaningful AI interaction. Most students drop off before ever experiencing Fermi's core value -Socratic, guided problem-solving.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="stat-number problem-icon">&#x1F3AF;</div>
+                    <div class="stat-label">The Aha Moment</div>
+                    <p>"This AI understood what <em>I specifically</em> was thinking wrong, and helped me see it myself."</p>
+                    <p class="muted">Most students never reach it.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="stat-number problem-icon">&#x1F50D;</div>
+                    <div class="stat-label">Our Approach</div>
+                    <p>We didn't hypothesize from a desk. We tested the product ourselves -and had a real JEE-prep student (Krishna, Class 12) use it from scratch.</p>
+                    <a href="https://drive.google.com/file/d/1T6yJzW-kNTncZnGTyFpiXb9e1GuHJJ1g/view?usp=drive_link" target="_blank" class="video-link">Watch the session video &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Observation Log -->
+    <section class="section section-dark" id="observations">
+        <div class="container">
+            <div class="section-label">What We Found</div>
+            <h2 class="section-title">12 Observations from Primary Research</h2>
+            <p class="section-desc">Every finding is grounded in a real moment -either from Krishna's JEE-prep session or from our video analysis. No armchair theorizing.</p>
+
+            <div class="observations-list">
+                <div class="obs-item obs-critical" data-animate>
+                    <div class="obs-num">#1</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-krishna">Krishna</span> <span class="obs-context">Login</span></div>
+                        <p class="obs-text">Google login failed 4 times before success</p>
+                    </div>
+                    <div class="obs-severity severity-critical">CRITICAL</div>
+                </div>
+
+                <div class="obs-item obs-high" data-animate>
+                    <div class="obs-num">#2</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-video">Video 0:40</span> <span class="obs-context">Post-signup</span></div>
+                        <p class="obs-text">Mic permission popup with zero context -before user even knows why it's needed</p>
+                    </div>
+                    <div class="obs-severity severity-high">HIGH</div>
+                </div>
+
+                <div class="obs-item obs-very-high" data-animate>
+                    <div class="obs-num">#3</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-video">Video 0:50-2:00</span> <span class="obs-context">Onboarding</span></div>
+                        <p class="obs-text">90-second serial conversation just to collect name, grade, and subject -each as a separate chat turn</p>
+                    </div>
+                    <div class="obs-severity severity-very-high">VERY HIGH</div>
+                </div>
+
+                <div class="obs-item obs-medium" data-animate>
+                    <div class="obs-num">#4</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-video">Video 1:23</span> <span class="obs-context">Onboarding</span></div>
+                        <p class="obs-text">AI spells user's name letter-by-letter ("K-r-i-s-h-n-a") in text -mimics voice agent behavior in a text UI</p>
+                    </div>
+                    <div class="obs-severity severity-medium">MEDIUM</div>
+                </div>
+
+                <div class="obs-item obs-medium" data-animate>
+                    <div class="obs-num">#5</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-krishna">Krishna</span> <span class="obs-context">Onboarding</span></div>
+                        <p class="obs-text">Voice auto-starts on load -"little weird in the start"</p>
+                    </div>
+                    <div class="obs-severity severity-medium">MEDIUM</div>
+                </div>
+
+                <div class="obs-item obs-high" data-animate>
+                    <div class="obs-num">#6</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-krishna">Krishna</span> <span class="obs-context">Post-onboarding</span></div>
+                        <p class="obs-text">After subject selection, shown random topics (Diazonium Salts, Hormones...) with no relevance to what student is actually studying</p>
+                    </div>
+                    <div class="obs-severity severity-high">HIGH</div>
+                </div>
+
+                <div class="obs-item obs-high" data-animate>
+                    <div class="obs-num">#7</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-krishna">Krishna</span> <span class="obs-context">Canvas</span></div>
+                        <p class="obs-text">No option to escape, skip, change topic, or navigate -student feels trapped</p>
+                    </div>
+                    <div class="obs-severity severity-high">HIGH</div>
+                </div>
+
+                <div class="obs-item obs-high" data-animate>
+                    <div class="obs-num">#8</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-video">Video 2:21-2:56</span> <span class="obs-context">Canvas</span></div>
+                        <p class="obs-text">30+ seconds of idle time facing a blank canvas with no guidance on what to write</p>
+                    </div>
+                    <div class="obs-severity severity-high">HIGH</div>
+                </div>
+
+                <div class="obs-item obs-medium" data-animate>
+                    <div class="obs-num">#9</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-krishna">Krishna</span> <span class="obs-context">Canvas</span></div>
+                        <p class="obs-text">"Writing is necessary which is time consuming if you already know the answer or don't know anything at all"</p>
+                    </div>
+                    <div class="obs-severity severity-medium">MEDIUM</div>
+                </div>
+
+                <div class="obs-item obs-medium" data-animate>
+                    <div class="obs-num">#10</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-video">Video 4:24-4:34</span> <span class="obs-context">AI Response</span></div>
+                        <p class="obs-text">10-second "Thinking..." with no streaming or partial feedback -feels broken on an interactive canvas</p>
+                    </div>
+                    <div class="obs-severity severity-medium">MEDIUM</div>
+                </div>
+
+                <div class="obs-item obs-high" data-animate>
+                    <div class="obs-num">#11</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-video">Video 5:23</span> <span class="obs-context">AI Pedagogy</span></div>
+                        <p class="obs-text">Student guesses "Answer A" without reasoning -AI capitulates and spoon-feeds the full explanation. Core "productive struggle" promise broken.</p>
+                    </div>
+                    <div class="obs-severity severity-high">HIGH</div>
+                </div>
+
+                <div class="obs-item obs-medium" data-animate>
+                    <div class="obs-num">#12</div>
+                    <div class="obs-content">
+                        <div class="obs-meta"><span class="badge badge-krishna">Krishna</span> <span class="obs-context">Overall</span></div>
+                        <p class="obs-text">"Direct quiz mode is not there, writing is necessary even if you already know the answer"</p>
+                    </div>
+                    <div class="obs-severity severity-medium">MEDIUM</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Root Causes -->
+    <section class="section" id="root-causes">
+        <div class="container">
+            <div class="section-label">Root Cause Analysis</div>
+            <h2 class="section-title">5 Root Causes, Ranked</h2>
+            <p class="section-desc">Bottom-up from real observations -not top-down frameworks. We grouped 12 observations into 5 root causes and ranked by likelihood &times; impact.</p>
+
+            <div class="priority-banner">
+                <div class="priority-label">Address First</div>
+                <div class="priority-text">RC2 + RC3 combined are the direct cause of the pre-canvas activation drop-off. Every user hits these.</div>
+            </div>
+
+            <div class="rc-grid">
+                <div class="rc-card rc-priority-1" data-animate>
+                    <div class="rc-header">
+                        <span class="rc-tag">RC1</span>
+                        <span class="rc-priority">Priority 3</span>
+                    </div>
+                    <h3>Broken First Impression</h3>
+                    <p class="rc-subtitle">Login & Permission Failures</p>
+                    <ul class="rc-points">
+                        <li>Google login took 4 attempts</li>
+                        <li>Mic permission popup with zero context</li>
+                        <li>Voice auto-starts -jarring</li>
+                    </ul>
+                    <div class="rc-impact">
+                        <span class="impact-label">Impact:</span>
+                        <span class="impact-bar impact-critical">CRITICAL</span>
+                    </div>
+                    <p class="rc-note">Engineering fix -address in parallel</p>
+                    <div class="rc-obs">Obs #1, #2, #5</div>
+                </div>
+
+                <div class="rc-card rc-priority-top" data-animate>
+                    <div class="rc-header">
+                        <span class="rc-tag">RC2</span>
+                        <span class="rc-priority rc-priority-first">Priority 1</span>
+                    </div>
+                    <h3>Time-to-Value Death March</h3>
+                    <p class="rc-subtitle">Conversational Onboarding</p>
+                    <ul class="rc-points">
+                        <li>90s of serial chat for name/grade/subject</li>
+                        <li>Each selection = separate chat turn = wasted time</li>
+                        <li>Every second before Aha = closer to abandonment</li>
+                    </ul>
+                    <div class="rc-impact">
+                        <span class="impact-label">Impact:</span>
+                        <span class="impact-bar impact-high">HIGH</span>
+                    </div>
+                    <p class="rc-note">Affects 100% of users who get past login</p>
+                    <div class="rc-obs">Obs #3, #4</div>
+                </div>
+
+                <div class="rc-card rc-priority-top" data-animate>
+                    <div class="rc-header">
+                        <span class="rc-tag">RC3</span>
+                        <span class="rc-priority rc-priority-first">Priority 1</span>
+                    </div>
+                    <h3>Decision Paralysis & No Agency</h3>
+                    <p class="rc-subtitle">Post-Onboarding Cold Start</p>
+                    <ul class="rc-points">
+                        <li>Random topic pills after subject selection</li>
+                        <li>Blank canvas with no escape hatch</li>
+                        <li>No "start here" guidance</li>
+                    </ul>
+                    <div class="rc-impact">
+                        <span class="impact-label">Impact:</span>
+                        <span class="impact-bar impact-high">HIGH</span>
+                    </div>
+                    <p class="rc-note">Even motivated students get confused here</p>
+                    <div class="rc-obs">Obs #6, #7, #8</div>
+                </div>
+
+                <div class="rc-card rc-priority-2" data-animate>
+                    <div class="rc-header">
+                        <span class="rc-tag">RC4</span>
+                        <span class="rc-priority">Priority 2</span>
+                    </div>
+                    <h3>Canvas Friction + No Early Response</h3>
+                    <p class="rc-subtitle">All-or-Nothing Interaction</p>
+                    <ul class="rc-points">
+                        <li>AI doesn't respond until student writes complete solution</li>
+                        <li>No way to quickly indicate an answer choice</li>
+                        <li>Blank page paralysis at both knowledge extremes</li>
+                    </ul>
+                    <div class="rc-impact">
+                        <span class="impact-label">Impact:</span>
+                        <span class="impact-bar impact-high">HIGH</span>
+                    </div>
+                    <p class="rc-note">The on-canvas drop-off cause</p>
+                    <div class="rc-obs">Obs #9, #12, #8</div>
+                </div>
+
+                <div class="rc-card rc-priority-2" data-animate>
+                    <div class="rc-header">
+                        <span class="rc-tag">RC5</span>
+                        <span class="rc-priority">Priority 2</span>
+                    </div>
+                    <h3>Monolithic AI -Slow & Capitulating</h3>
+                    <p class="rc-subtitle">Single Slow API + Broken Pedagogy</p>
+                    <ul class="rc-points">
+                        <li>~10s "Thinking..." with no intermediate feedback</li>
+                        <li>AI capitulates when student guesses without reasoning</li>
+                        <li>Breaks the "productive struggle" core promise</li>
+                    </ul>
+                    <div class="rc-impact">
+                        <span class="impact-label">Impact:</span>
+                        <span class="impact-bar impact-high">HIGH</span>
+                    </div>
+                    <p class="rc-note">Solve with dual-agent architecture</p>
+                    <div class="rc-obs">Obs #10, #11</div>
+                </div>
+            </div>
+
+            <div class="assumptions-box" data-animate>
+                <h3>Key Assumptions & Data Needed</h3>
+                <div class="assumptions-grid">
+                    <div>
+                        <h4>Assumptions to Validate</h4>
+                        <ul>
+                            <li>Students expect instant value like ChatGPT &rarr; qualitative interviews needed</li>
+                            <li>Login failures are reproducible, not one-off &rarr; error logs needed</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Data We'd Request</h4>
+                        <ul>
+                            <li>Funnel analytics: signup &rarr; onboarding complete &rarr; first question loaded &rarr; first AI interaction</li>
+                            <li>Session recordings (Hotjar/FullStory) to see where users literally stop moving</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Current Flow -->
+    <section class="section section-dark" id="current-flow">
+        <div class="container">
+            <div class="section-label">The Current Experience</div>
+            <h2 class="section-title">What Students See Today</h2>
+            <p class="section-desc">We documented every screen from login to first AI interaction. The screenshots below are from Krishna's actual session on March 21, 2026.</p>
+
+            <div class="ttv-banner">
+                <span class="ttv-label">Current Time-to-Value:</span>
+                <span class="ttv-value">~2.5 minutes</span>
+                <span class="ttv-note">Most students drop off before reaching the canvas</span>
+            </div>
+
+            <div class="flow-carousel" id="flowCarousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide">
+                        <div class="slide-frame">
+                            <div class="slide-mock welcome-mock">
+                                <div class="mock-header">app.fermi.ai</div>
+                                <div class="mock-body">
+                                    <div class="fermi-logo-small">fermi</div>
+                                    <div class="avatar-circle"></div>
+                                    <p class="mock-text">Hey there! I'm Fermi, your fun AI tutor -I help with math, physics, and chemistry...</p>
+                                    <p class="mock-hint">Just say your name, or type it below</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-annotation">
+                            <span class="annotation-num">Screen 1</span>
+                            <span class="annotation-issue">&#x26A0; Voice auto-starts. Long introduction text. Two separate questions bundled.</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="slide-frame">
+                            <div class="slide-mock">
+                                <div class="mock-header">app.fermi.ai</div>
+                                <div class="mock-body">
+                                    <div class="avatar-circle"></div>
+                                    <p class="mock-text">No worries, take your time! Whenever you're ready...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-annotation">
+                            <span class="annotation-num">Screen 2</span>
+                            <span class="annotation-issue">&#x26A0; Wasted screen. If user doesn't respond instantly, AI sends a follow-up.</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="slide-frame">
+                            <div class="slide-mock">
+                                <div class="mock-header">app.fermi.ai</div>
+                                <div class="mock-body">
+                                    <div class="avatar-circle"></div>
+                                    <p class="mock-text">JEE prep, awesome! Now, which class are you in?</p>
+                                    <div class="mock-pills">
+                                        <span class="pill">Class 5 or below</span>
+                                        <span class="pill">Class 6</span>
+                                        <span class="pill">Class 7</span>
+                                        <span class="pill">Class 8</span>
+                                        <span class="pill">Class 9</span>
+                                        <span class="pill">Class 10</span>
+                                        <span class="pill">Class 11</span>
+                                        <span class="pill pill-selected">Class 12</span>
+                                        <span class="pill">Drop Year</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-annotation">
+                            <span class="annotation-num">Screen 3</span>
+                            <span class="annotation-issue">&#x2705; Pills are good UI. But this is a separate chat turn just for one tap.</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="slide-frame">
+                            <div class="slide-mock">
+                                <div class="mock-header">app.fermi.ai</div>
+                                <div class="mock-body">
+                                    <div class="avatar-circle"></div>
+                                    <p class="mock-text">For your JEE prep, we've got Chemistry, Mathematics, and Physics.</p>
+                                    <div class="mock-pills">
+                                        <span class="pill pill-selected">Chemistry</span>
+                                        <span class="pill">Mathematics</span>
+                                        <span class="pill">Physics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-annotation">
+                            <span class="annotation-num">Screen 4</span>
+                            <span class="annotation-issue">&#x2705; Clean. But another separate screen for one tap.</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="slide-frame">
+                            <div class="slide-mock">
+                                <div class="mock-header">app.fermi.ai</div>
+                                <div class="mock-body">
+                                    <div class="avatar-circle"></div>
+                                    <p class="mock-text">Chemistry, nice choice! We've got some topics...</p>
+                                    <div class="mock-pills">
+                                        <span class="pill">Vitamins & Nucleic Acids</span>
+                                        <span class="pill">Aldehydes & Ketones</span>
+                                        <span class="pill">Carboxylic Acids</span>
+                                        <span class="pill">Hormones</span>
+                                        <span class="pill">Diazonium Salts</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-annotation">
+                            <span class="annotation-num">Screen 5</span>
+                            <span class="annotation-issue">&#x26A0; THE PROBLEM: Random topics with no relevance to what the student is studying right now.</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="slide-frame">
+                            <div class="slide-mock canvas-mock">
+                                <div class="mock-header-canvas">
+                                    <span>&larr;</span>
+                                    <span>Time: 00:00:00</span>
+                                    <span>&#x2610; Mark as Done</span>
+                                </div>
+                                <div class="mock-question">
+                                    <strong>Question</strong><br>
+                                    Which among the following has maximum boiling point?<br>
+                                    <small>A: CH&sub3;-CH&sub2;-(CH&sub2;)&sub2;-CH&sub2;OH &nbsp; B: CH&sub3;-CH&sub2;-CH&sub2;-CH-CH&sub3;</small>
+                                </div>
+                                <div class="mock-canvas-area">
+                                    <span class="canvas-placeholder">Blank canvas -no guidance</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-annotation">
+                            <span class="annotation-num">Screen 6</span>
+                            <span class="annotation-issue">&#x26A0; Blank canvas cold start. No escape, no skip, no guidance on what to write.</span>
+                        </div>
+                    </div>
+
+                    <div class="carousel-slide">
+                        <div class="slide-frame">
+                            <div class="slide-mock canvas-mock">
+                                <div class="mock-header-canvas">
+                                    <span>&larr;</span>
+                                    <span>Time: 00:01:15</span>
+                                    <span>&#x2610; Mark as Done</span>
+                                </div>
+                                <div class="mock-question" style="font-size: 0.7rem;">
+                                    Which among the following has max BP?
+                                </div>
+                                <div class="mock-toolbar">
+                                    <span class="toolbar-badge error-badge">Error noticed</span>
+                                </div>
+                                <div class="mock-canvas-area" style="text-align: left; padding: 1rem;">
+                                    <span class="handwriting error-highlight">H Bonding in Alkanes</span> <span class="error-dot"></span><br><br>
+                                    <span class="handwriting">Branching &prop; 1/BP</span><br><br>
+                                    <span class="handwriting">Chain Length &prop; BP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slide-annotation">
+                            <span class="annotation-num">Screen 7</span>
+                            <span class="annotation-issue">&#x2705; "Error noticed" with yellow highlight works well. But took ~15s to appear.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="prevBtn">&larr;</button>
+                    <div class="carousel-dots" id="carouselDots"></div>
+                    <button class="carousel-btn" id="nextBtn">&rarr;</button>
+                </div>
+            </div>
+
+            <div class="works-well-box" data-animate>
+                <h3>What Already Works Well <span class="keep-badge">KEEP</span></h3>
+                <div class="works-grid">
+                    <div class="works-item">Pill/chip UI for selections</div>
+                    <div class="works-item">"Error noticed" inline highlights</div>
+                    <div class="works-item">AI avatar persona -warm & approachable</div>
+                    <div class="works-item"><code>contextType=ONBOARDING</code> infra exists</div>
+                    <div class="works-item">Topic pills + free-text option</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Solution -->
+    <section class="section" id="solution">
+        <div class="container">
+            <div class="section-label">Part 2</div>
+            <h2 class="section-title">The Solution</h2>
+            <p class="section-desc">Three targeted innovations that cut Time-to-Value from ~2.5 min to &lt;90 seconds -while respecting Fermi's voice-first, tablet-native, productive-struggle philosophy.</p>
+
+            <div class="innovations-grid">
+                <!-- Innovation 1 -->
+                <div class="innovation-card" data-animate>
+                    <div class="innovation-num">1</div>
+                    <h3>Syllabus-Aware Topic Narrowing</h3>
+                    <p class="innovation-subtitle">Solving the "random topics" problem</p>
+                    <div class="innovation-detail">
+                        <div class="flow-comparison">
+                            <div class="flow-before">
+                                <h4>Before</h4>
+                                <div class="flow-step">Chemistry &rarr;</div>
+                                <div class="flow-step flow-problem">"Diazonium Salts" "Hormones" "Vitamins &amp; Nucleic Acids"</div>
+                                <p class="flow-note">Random pills. No context. No relevance.</p>
+                            </div>
+                            <div class="flow-after">
+                                <h4>After</h4>
+                                <div class="flow-step">Syllabus: <span class="pill-inline">JEE</span></div>
+                                <div class="flow-step">Subject: <span class="pill-inline">Chemistry</span></div>
+                                <div class="flow-step">Topic: <input type="text" class="search-mock" value="Alco" disabled><div class="autocomplete-mock"><div class="ac-item">Alcohols, Phenols & Ethers</div><div class="ac-item">Alkyl Halides</div></div></div>
+                                <div class="flow-step">Or: <span class="pill-inline pill-cta">Pick for me!</span></div>
+                            </div>
+                        </div>
+                        <p class="innovation-why"><strong>Why:</strong> Concept-graph-powered autofill, scoped by syllabus. Students who know what they want: type 3-4 chars. Students exploring: tap "Pick for me" for zero friction.</p>
+                    </div>
+                </div>
+
+                <!-- Innovation 2 -->
+                <div class="innovation-card" data-animate>
+                    <div class="innovation-num">2</div>
+                    <h3>Answer Zone + Dual-Agent Architecture</h3>
+                    <p class="innovation-subtitle">Instant acknowledgment, no more blank stares</p>
+                    <div class="innovation-detail">
+                        <div class="canvas-diagram">
+                            <div class="canvas-question-area">
+                                <div class="cq-label">Question area</div>
+                                <div class="answer-buttons">
+                                    Your answer:
+                                    <span class="ans-btn ans-selected">A</span>
+                                    <span class="ans-btn">B</span>
+                                    <span class="ans-btn">C</span>
+                                    <span class="ans-btn">D</span>
+                                </div>
+                            </div>
+                            <div class="canvas-split">
+                                <div class="canvas-chat-panel">
+                                    <div class="chat-label">AI Chat Panel</div>
+                                    <div class="chat-msg fast-msg">
+                                        <span class="agent-badge fast-badge">Fast Agent &lt;1s</span>
+                                        "Interesting choice! Walk me through why you think it's A."
+                                    </div>
+                                    <div class="chat-msg slow-msg">
+                                        <span class="agent-badge slow-badge">Deep Agent ~5s</span>
+                                        "I notice you wrote 'H Bonding in Alkanes' -which molecules here actually have an OH group?"
+                                    </div>
+                                </div>
+                                <div class="canvas-writing-area">
+                                    <div class="writing-label">Canvas</div>
+                                    <span class="canvas-prompt">Show your thinking...</span>
+                                </div>
+                            </div>
+                            <div class="canvas-nav">
+                                <span class="nav-btn">&larr; Back</span>
+                                <span class="nav-btn">Skip Question</span>
+                                <span class="nav-btn">Next &rarr;</span>
+                            </div>
+                        </div>
+                        <div class="dual-agent-table">
+                            <div class="agent-col">
+                                <h4>Answer Agent (Fast)</h4>
+                                <ul>
+                                    <li>Reads: which option was tapped</li>
+                                    <li>Speed: &lt;1 second</li>
+                                    <li>Response: pulls student into reasoning</li>
+                                </ul>
+                            </div>
+                            <div class="agent-col">
+                                <h4>Reasoning Agent (Deep)</h4>
+                                <ul>
+                                    <li>Reads: full canvas writing (OCR)</li>
+                                    <li>Speed: 5-10s (existing)</li>
+                                    <li>Response: Socratic guidance + error highlights</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Innovation 3 -->
+                <div class="innovation-card" data-animate>
+                    <div class="innovation-num">3</div>
+                    <h3>Balanced AI Nudges</h3>
+                    <p class="innovation-subtitle">No more blank-page paralysis -but never annoying</p>
+                    <div class="innovation-detail">
+                        <div class="nudge-timeline">
+                            <div class="nudge-point">
+                                <div class="nudge-time">0s</div>
+                                <div class="nudge-event">Problem loads</div>
+                            </div>
+                            <div class="nudge-line"></div>
+                            <div class="nudge-point">
+                                <div class="nudge-time">20s</div>
+                                <div class="nudge-event nudge-active">First nudge: "Looking at these molecules, which ones have an OH group?"</div>
+                                <div class="nudge-rule">Only if student is inactive</div>
+                            </div>
+                            <div class="nudge-line"></div>
+                            <div class="nudge-point">
+                                <div class="nudge-time">45s</div>
+                                <div class="nudge-event nudge-active">Second nudge: "Try writing down the key factors that affect boiling point"</div>
+                                <div class="nudge-rule">Maximum 2 nudges per problem</div>
+                            </div>
+                        </div>
+                        <div class="nudge-rules">
+                            <h4>Nudge Rules</h4>
+                            <ul>
+                                <li>Max 2 proactive nudges per problem</li>
+                                <li>Never nudge if student is actively writing</li>
+                                <li>Every nudge must reference the specific problem</li>
+                                <li>"Need help?" is banned -nudges must be substantive</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scenarios -->
+            <h3 class="scenarios-title">Three Student Scenarios</h3>
+            <div class="scenarios-grid">
+                <div class="scenario-card" data-animate>
+                    <div class="scenario-icon">&#x26A1;</div>
+                    <h4>"I know this"</h4>
+                    <p class="scenario-desc">Krishna's complaint, solved.</p>
+                    <ol class="scenario-steps">
+                        <li>Student taps <strong>A</strong></li>
+                        <li>Fast Agent: "Nice -what made you choose A?"</li>
+                        <li>Student writes brief reasoning</li>
+                        <li>Deep Agent confirms with green dot &rarr; next</li>
+                    </ol>
+                    <div class="scenario-time">~30s</div>
+                </div>
+                <div class="scenario-card" data-animate>
+                    <div class="scenario-icon">&#x1F4D6;</div>
+                    <h4>"I'm learning"</h4>
+                    <p class="scenario-desc">Full productive struggle experience.</p>
+                    <ol class="scenario-steps">
+                        <li>Student writes reasoning on canvas</li>
+                        <li>Deep Agent spots error &rarr; yellow highlight</li>
+                        <li>Student taps highlight &rarr; Socratic guidance</li>
+                        <li>Student revises &rarr; taps answer &rarr; confirmed</li>
+                    </ol>
+                    <div class="scenario-time">~60-90s</div>
+                </div>
+                <div class="scenario-card" data-animate>
+                    <div class="scenario-icon">&#x1F914;</div>
+                    <h4>"I'm lost"</h4>
+                    <p class="scenario-desc">No more blank-page paralysis.</p>
+                    <ol class="scenario-steps">
+                        <li>20s inactivity &rarr; AI nudge</li>
+                        <li>"Which molecules have an OH group?"</li>
+                        <li>Student engages with entry-point question</li>
+                        <li>Builds confidence &rarr; writes reasoning</li>
+                    </ol>
+                    <div class="scenario-time">~90s</div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="comparison-table-wrap" data-animate>
+                <h3>Before vs. After</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Current</th>
+                            <th>Proposed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Onboarding</td>
+                            <td class="cell-before">5 serial chat screens (~90s)</td>
+                            <td class="cell-after">4 faster screens (~30-40s)</td>
+                        </tr>
+                        <tr>
+                            <td>Topic Selection</td>
+                            <td class="cell-before">Random pills, no context</td>
+                            <td class="cell-after">Syllabus-scoped autofill + "Pick for me"</td>
+                        </tr>
+                        <tr>
+                            <td>Canvas</td>
+                            <td class="cell-before">Write everything, AI waits</td>
+                            <td class="cell-after">Answer buttons + reasoning canvas</td>
+                        </tr>
+                        <tr>
+                            <td>AI Response</td>
+                            <td class="cell-before">Single slow API (~10s)</td>
+                            <td class="cell-after">Fast agent (&lt;1s) + Deep agent (parallel)</td>
+                        </tr>
+                        <tr>
+                            <td>Scaffolding</td>
+                            <td class="cell-before">Coach mark teaches dots before action</td>
+                            <td class="cell-after">Action-first coach mark + nudges</td>
+                        </tr>
+                        <tr>
+                            <td>Navigation</td>
+                            <td class="cell-before">Trapped -no skip/next</td>
+                            <td class="cell-after">Skip / Next / Back visible</td>
+                        </tr>
+                        <tr class="ttv-row">
+                            <td><strong>Time-to-Value</strong></td>
+                            <td class="cell-before"><strong>~2.5 min</strong></td>
+                            <td class="cell-after"><strong>&lt;90 seconds</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Prototype -->
+    <section class="section section-prototype" id="prototype">
+        <div class="container">
+            <div class="section-label">Live Prototype</div>
+            <h2 class="section-title">Experience the Redesigned Flow</h2>
+            <p class="section-desc">Auto-plays the new onboarding. Click anywhere to take manual control.</p>
+
+            <div class="prototype-wrapper">
+                <div class="ipad-frame">
+                    <div class="ipad-notch"></div>
+                    <div class="ipad-screen" id="prototypeScreen">
+                        <!-- Prototype screens rendered by JS -->
+                    </div>
+                    <div class="ipad-home"></div>
+                </div>
+                <div class="prototype-controls">
+                    <button class="proto-btn" id="protoRestart">Restart</button>
+                    <div class="proto-progress">
+                        <div class="proto-step active" data-step="0">Login</div>
+                        <div class="proto-step" data-step="1">Syllabus</div>
+                        <div class="proto-step" data-step="2">Subject</div>
+                        <div class="proto-step" data-step="3">Topic</div>
+                        <div class="proto-step" data-step="4">Canvas</div>
+                        <div class="proto-step" data-step="5">Result</div>
+                    </div>
+                    <button class="proto-btn" id="protoNext">Next &rarr;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: Trade-offs -->
+    <section class="section" id="tradeoffs">
+        <div class="container">
+            <div class="section-label">Part 3</div>
+            <h2 class="section-title">Trade-offs & Alternatives</h2>
+
+            <h3 class="subsection-title">Alternatives Considered & Rejected</h3>
+            <div class="alt-grid">
+                <div class="alt-card" data-animate>
+                    <div class="alt-header">
+                        <span class="alt-rejected">Rejected</span>
+                        <h4>Gamified Onboarding Quiz</h4>
+                    </div>
+                    <p><strong>Idea:</strong> Start with a 5-question diagnostic quiz to assess level, then personalize.</p>
+                    <p><strong>Why not:</strong> Adds MORE time before value. Students don't want to be tested before they've decided to use the tool. Diagnostics can happen passively over first 3-5 sessions.</p>
+                    <p class="alt-reconsider"><strong>Reconsider if:</strong> Fermi targets schools where placement testing is expected and students are a captive audience.</p>
+                </div>
+                <div class="alt-card" data-animate>
+                    <div class="alt-header">
+                        <span class="alt-rejected">Rejected</span>
+                        <h4>Video Demo First</h4>
+                    </div>
+                    <p><strong>Idea:</strong> Show a 60-second video of the AI tutoring experience before sign-up.</p>
+                    <p><strong>Why not:</strong> Passive watching &ne; experiencing. Students may think "cool" but still won't know if it works for THEIR level/subject. Direct experience is more convincing.</p>
+                    <p class="alt-reconsider"><strong>Reconsider if:</strong> Data shows most users bounce BEFORE signup (awareness problem, not activation).</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">What Our Solution Might Break</h3>
+            <div class="breaks-list">
+                <div class="break-item" data-animate>
+                    <div class="break-risk">Shorter onboarding = less rapport</div>
+                    <div class="break-mitigation"><strong>Mitigation:</strong> AI still speaks conversationally -just fewer steps. Rapport builds during the problem, not before it.</div>
+                </div>
+                <div class="break-item" data-animate>
+                    <div class="break-risk">Autofill requires typing on tablet</div>
+                    <div class="break-mitigation"><strong>Mitigation:</strong> "Pick for me" provides zero-typing fallback. Autofill shows results after 3-4 characters.</div>
+                </div>
+                <div class="break-item" data-animate>
+                    <div class="break-risk">Answer Zone enables guessing without reasoning</div>
+                    <div class="break-mitigation"><strong>Mitigation:</strong> Fast Agent's response pulls students INTO reasoning. The tap is a conversation starter, not a shortcut.</div>
+                </div>
+                <div class="break-item" data-animate>
+                    <div class="break-risk">AI nudges could feel pushy</div>
+                    <div class="break-mitigation"><strong>Mitigation:</strong> Hard cap of 2 per problem. Must be problem-specific. "Need help?" is banned.</div>
+                </div>
+                <div class="break-item" data-animate>
+                    <div class="break-risk">Dual-agent adds engineering complexity</div>
+                    <div class="break-mitigation"><strong>Mitigation:</strong> Answer agent is simple (button tap &rarr; template response). Real complexity stays in the existing deep agent.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8: Metrics -->
+    <section class="section section-dark" id="metrics">
+        <div class="container">
+            <div class="section-label">Part 4</div>
+            <h2 class="section-title">Measurement Strategy</h2>
+
+            <div class="north-star" data-animate>
+                <div class="ns-label">North Star Metric</div>
+                <div class="ns-metric">Activation Rate</div>
+                <div class="ns-definition">% of signups who complete their first AI-guided problem interaction</div>
+                <div class="ns-formula">Student writes &rarr; AI responds &rarr; Student engages with feedback</div>
+            </div>
+
+            <div class="metrics-timeline">
+                <div class="metric-period" data-animate>
+                    <div class="period-header">
+                        <span class="period-label">Week 1</span>
+                        <span class="period-type">Immediate</span>
+                    </div>
+                    <ul class="metric-list">
+                        <li>Signup-to-first-interaction time <span class="target">Target: &lt;90s</span></li>
+                        <li>Onboarding completion rate <span class="target">Target: &gt;80%</span></li>
+                        <li>First problem load rate</li>
+                    </ul>
+                </div>
+                <div class="metric-period" data-animate>
+                    <div class="period-header">
+                        <span class="period-label">Month 1</span>
+                        <span class="period-type">Short-term</span>
+                    </div>
+                    <ul class="metric-list">
+                        <li>Activation rate <span class="target">Target: &gt;50%</span></li>
+                        <li>D1 retention (return next day)</li>
+                        <li>Canvas engagement rate (write within 30s)</li>
+                        <li>First-session duration</li>
+                    </ul>
+                </div>
+                <div class="metric-period" data-animate>
+                    <div class="period-header">
+                        <span class="period-label">Quarter 1</span>
+                        <span class="period-type">Medium-term</span>
+                    </div>
+                    <ul class="metric-list">
+                        <li>D7, D30 retention</li>
+                        <li>Problems attempted per session</li>
+                        <li>Socratic engagement rate</li>
+                        <li>Subject/topic breadth per user</li>
+                    </ul>
+                </div>
+                <div class="metric-period" data-animate>
+                    <div class="period-header">
+                        <span class="period-label">Long-term</span>
+                        <span class="period-type">Retention & Growth</span>
+                    </div>
+                    <ul class="metric-list">
+                        <li>Learning outcomes (mastery score improvement)</li>
+                        <li>Hint reliance trend (should decrease)</li>
+                        <li>NPS / recommendation rate</li>
+                        <li>Conversion to paid</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Validation Tests</h3>
+            <div class="tests-grid">
+                <div class="test-card" data-animate>
+                    <div class="test-num">Test 1</div>
+                    <h4>New Onboarding vs. Current</h4>
+                    <p><strong>Design:</strong> A/B split, 50/50</p>
+                    <p><strong>Primary metric:</strong> Activation rate</p>
+                    <p><strong>Secondary:</strong> D1 retention, first-session duration</p>
+                    <p><strong>Duration:</strong> 2 weeks or 200 users/arm</p>
+                </div>
+                <div class="test-card" data-animate>
+                    <div class="test-num">Test 2</div>
+                    <h4>Canvas Scaffolding Impact</h4>
+                    <p><strong>Design:</strong> A/B within new onboarding</p>
+                    <p><strong>Measure:</strong> Time to first stroke, completion rate</p>
+                    <p><strong>Hypothesis:</strong> Scaffolded canvas reduces blank-page paralysis</p>
+                </div>
+                <div class="test-card" data-animate>
+                    <div class="test-num">Test 3</div>
+                    <h4>"Productive Struggle" Enforcement</h4>
+                    <p><strong>Design:</strong> A/B strict vs. lenient AI</p>
+                    <p><strong>Strict:</strong> AI requires reasoning even on correct guess</p>
+                    <p><strong>Measure:</strong> Activation impact + D7 retention</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9: Research Evidence -->
+    <section class="section" id="evidence">
+        <div class="container">
+            <div class="section-label">Appendix</div>
+            <h2 class="section-title">Primary Research Evidence</h2>
+            <p class="section-desc">This analysis is grounded in real product testing, not hypotheticals. Below is the full, unedited session recording of a JEE-prep student (Krishna, Class 12) using Fermi.ai for the first time.</p>
+
+            <div class="video-section" data-animate>
+                <div class="video-wrapper">
+                    <video controls preload="metadata" poster="" class="research-video">
+                        <source src="research-session.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="video-details">
+                    <div class="video-info-grid">
+                        <div class="video-info-card">
+                            <div class="video-info-label">Subject</div>
+                            <div class="video-info-value">Krishna (Class 12, JEE Prep)</div>
+                        </div>
+                        <div class="video-info-card">
+                            <div class="video-info-label">Date</div>
+                            <div class="video-info-value">March 21, 2026</div>
+                        </div>
+                        <div class="video-info-card">
+                            <div class="video-info-label">Device</div>
+                            <div class="video-info-value">Tablet with stylus</div>
+                        </div>
+                        <div class="video-info-card">
+                            <div class="video-info-label">Task</div>
+                            <div class="video-info-value">First-time onboarding + solve one Chemistry problem</div>
+                        </div>
+                    </div>
+                    <div class="video-timestamps">
+                        <h4>Key Moments</h4>
+                        <div class="timestamp-list">
+                            <div class="timestamp-item" onclick="seekVideo(0)">
+                                <span class="ts-time">0:00</span>
+                                <span class="ts-desc">Login &amp; mic permission popup</span>
+                            </div>
+                            <div class="timestamp-item" onclick="seekVideo(50)">
+                                <span class="ts-time">0:50</span>
+                                <span class="ts-desc">Conversational onboarding begins (90s slog)</span>
+                            </div>
+                            <div class="timestamp-item" onclick="seekVideo(83)">
+                                <span class="ts-time">1:23</span>
+                                <span class="ts-desc">AI spells name letter-by-letter</span>
+                            </div>
+                            <div class="timestamp-item" onclick="seekVideo(141)">
+                                <span class="ts-time">2:21</span>
+                                <span class="ts-desc">Canvas loads -blank screen cold start</span>
+                            </div>
+                            <div class="timestamp-item" onclick="seekVideo(177)">
+                                <span class="ts-time">2:57</span>
+                                <span class="ts-desc">Student starts writing reasoning</span>
+                            </div>
+                            <div class="timestamp-item" onclick="seekVideo(264)">
+                                <span class="ts-time">4:24</span>
+                                <span class="ts-desc">AI "Thinking..." -10s wait begins</span>
+                            </div>
+                            <div class="timestamp-item" onclick="seekVideo(323)">
+                                <span class="ts-time">5:23</span>
+                                <span class="ts-desc">AI capitulates on answer guess</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="raw-feedback" data-animate>
+                <h3>Krishna's Raw Feedback <span class="badge badge-krishna">Verbatim</span></h3>
+                <div class="feedback-quotes">
+                    <blockquote class="feedback-quote">
+                        "4th attempt me login hua hai and the problems are -Direct quiz mode is not there, writing is necessary which is time consuming if you already know the answer or not know anything at all other than that everything seems fine."
+                    </blockquote>
+                    <blockquote class="feedback-quote">
+                        "The thing in general that I feel strongly about is everything was fine, onboarding was fine. It default starts by a voice that is little weird in the start. Once I have selected subjects, it straight up shows me random topics. That is one point of friction and once I click on the random topic, it's just a blank screen with question -there's no option to escape next question change topic."
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 10: How I Approached This -->
+    <section class="section" id="approach">
+        <div class="container">
+            <div class="section-label">Behind the Scenes</div>
+            <h2 class="section-title">How I Approached This Problem</h2>
+            <p class="section-desc">This wasn't built from templates or frameworks. Here's a walk-through of my actual thinking process, step by step.</p>
+
+            <div class="approach-timeline">
+                <div class="approach-step" data-animate>
+                    <div class="approach-num">1</div>
+                    <div class="approach-body">
+                        <h4>Started with Primary Research, Not Hypotheses</h4>
+                        <p>The instinct is to open the assignment, read "onboarding drop-off," and immediately brainstorm root causes from theory. I didn't do that. Instead, I opened the product myself, explored every screen, and then handed it to my younger brother Krishna - an actual JEE-prep student in Class 12 - and watched him use it from scratch.</p>
+                        <p class="approach-why">Why this matters: Hypothesizing without using the product leads to surface-level analysis ("signup is too long"). Real observations surface things you'd never guess - like the AI spelling out names letter-by-letter, or the fact that voice auto-starts on load.</p>
+                    </div>
+                </div>
+
+                <div class="approach-step" data-animate>
+                    <div class="approach-num">2</div>
+                    <div class="approach-body">
+                        <h4>Bottom-Up Root Causes, Not Top-Down Frameworks</h4>
+                        <p>I logged 12 raw observations with exact timestamps and quotes. Then I grouped them into root causes from the bottom up - letting the data tell me what the problems were, rather than fitting observations into pre-decided categories.</p>
+                        <p class="approach-why">This is why RC4 (Canvas Friction + No Response Until Full Solution) emerged as a critical root cause. No framework would have surfaced "the AI doesn't respond at all until you write a complete solution" - that only comes from watching a real student stare at a blank canvas.</p>
+                    </div>
+                </div>
+
+                <div class="approach-step" data-animate>
+                    <div class="approach-num">3</div>
+                    <div class="approach-body">
+                        <h4>Respected Intentional Design Decisions</h4>
+                        <p>Early analysis flagged tablet-only input as a problem. But I recognized that Fermi's stylus-first canvas is a deliberate product choice, not a bug. Similarly, the serial chat format exists because the AI speaks each message aloud - it's a voice-first experience. Solutions had to work within these constraints, not fight them.</p>
+                        <p class="approach-why">This is the difference between "change everything" and "fix what's actually broken." The conversational format stays. The pill UI stays. What changes is the content and flow within that format.</p>
+                    </div>
+                </div>
+
+                <div class="approach-step" data-animate>
+                    <div class="approach-num">4</div>
+                    <div class="approach-body">
+                        <h4>Went Deep on the Hardest Problem: Topic Relevancy</h4>
+                        <p>The "random topic pills" issue could have been solved superficially - just show better pills. Instead, I dug into why they feel random: there's no narrowing layer between "Chemistry" and "Diazonium Salts." I explored four approaches (chapter-based, goal-based, textbook-aware, middle-layer) before landing on syllabus-scoped autofill with a "Pick for me" fallback.</p>
+                        <p class="approach-why">The final solution leverages Fermi's existing concept graph, respects the voice-first format, and handles both "I know what I want" and "I'm just exploring" students.</p>
+                    </div>
+                </div>
+
+                <div class="approach-step" data-animate>
+                    <div class="approach-num">5</div>
+                    <div class="approach-body">
+                        <h4>Designed with Technical Awareness</h4>
+                        <p>The dual-agent architecture (fast answer validation + slow deep reasoning) wasn't just a UX idea - it's informed by how Fermi's system actually works. The current single API does OCR + reasoning + response generation, causing a 10-second wait. Splitting the answer detection (lightweight, no OCR needed) from the reasoning analysis (heavy, OCR + LLM) is a technically grounded solution that maps to real infrastructure.</p>
+                        <p class="approach-why">As a PM, I don't need to write the code, but I need to propose solutions that engineers can actually build. "Make the AI faster" is not a solution. "Split the answer-check into a lightweight API path separate from the OCR pipeline" is.</p>
+                    </div>
+                </div>
+
+                <div class="approach-step" data-animate>
+                    <div class="approach-num">6</div>
+                    <div class="approach-body">
+                        <h4>Built the Deliverable as a Product, Not a Document</h4>
+                        <p>Instead of a Google Doc with screenshots, I built this interactive website with an auto-playing prototype. The deliverable itself demonstrates the kind of product thinking I'd bring to Fermi - showing is better than telling.</p>
+                        <p class="approach-why">The medium is the message. A PM who can go from research to interactive prototype in one session shows execution speed, technical capability, and attention to craft.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <p class="footer-title">Built by <strong>Divyansh Tripathi</strong></p>
+                    <p class="footer-subtitle">PM Work Trial for Fermi.ai</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/divyansh-tripathi-profile1912/" target="_blank">LinkedIn</a>
+                    <a href="https://drive.google.com/file/d/1T6yJzW-kNTncZnGTyFpiXb9e1GuHJJ1g/view?usp=drive_link" target="_blank">Session Video</a>
+                </div>
+            </div>
+            <p class="footer-note">All observations grounded in primary research: personal product exploration + real JEE-prep student testing (March 2026)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
